@@ -14,6 +14,8 @@ if [[ ! -x "${FLUTTER_ROOT}/bin/flutter" ]]; then
   tar -xJf "${archive}" --strip-components=1 -C "${FLUTTER_ROOT}"
 fi
 
+git config --global --add safe.directory "${FLUTTER_ROOT}"
+
 export PATH="${FLUTTER_ROOT}/bin:${PATH}"
 flutter config --no-analytics
 flutter pub get
