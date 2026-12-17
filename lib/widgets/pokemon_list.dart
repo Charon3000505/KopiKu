@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_apps/models/pokemon.dart';
 import 'package:flutter_apps/widgets/type_chip.dart';
-import 'package:flutter_apps/pages/detail_page.dart';
 
 class PokemonList extends StatelessWidget {
   final Pokemon pokemon;

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_apps/pages/detail_page.dart';
 import 'package:flutter_apps/pages/home_page.dart';
 
 void main() {
@@ -13,7 +12,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'Kopi Nusantara',
       theme: ThemeData(
         // This is the theme of your application.
         //
@@ -30,12 +29,24 @@ class MyApp extends StatelessWidget {
         //
         // This works for code too, not just values: Most code changes can be
         // tested with just a hot reload.
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF76513D),
+          surface: const Color(0xFFF7F4EF),
+        ),
+        scaffoldBackgroundColor: const Color(0xFFF7F4EF),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFFF7F4EF),
+          foregroundColor: Color(0xFF33241D),
+          elevation: 0,
+          centerTitle: true,
+        ),
+        useMaterial3: true,
       ),
-      home: HomePage(),
+      home: const HomePage(),
       debugShowCheckedModeBanner: false,
       routes: {
-        '/home_page' : (context) => HomePage(), // route name
+        '/home-page': (context) => const HomePage(),
+        '/home_page': (context) => const HomePage(),
       },
     );
   }

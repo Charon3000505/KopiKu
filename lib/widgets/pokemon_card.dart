@@ -23,7 +23,7 @@ class PokemonCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Color _typeColor() {
+    Color typeColor() {
       if (type.contains('Water')) return Colors.blue;
       if (type.contains('Poison')) return Colors.purple;
       if (type.contains('Grass')) return Colors.green;
@@ -41,7 +41,7 @@ class PokemonCard extends StatelessWidget {
       child: Container(
         margin: EdgeInsets.all(15),
         decoration: BoxDecoration(
-          color: _typeColor().withOpacity(0.2),
+          color: typeColor().withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(10),
         ),
         child: Column(

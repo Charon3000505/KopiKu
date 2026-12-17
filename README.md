@@ -1,19 +1,16 @@
-# flutter_apps
+# KopiKu
 
-A new Flutter project.
+## Deploy ke Vercel
 
-## Getting Started
+Proyek ini dibuild sebagai Flutter Web. Konfigurasi Vercel ada di `vercel.json`;
+build script mengunduh Flutter 3.47.5, mengambil dependency, lalu menghasilkan
+file situs di `build/web`.
 
-This project is a starting point for a Flutter application.
+1. Push repository ke GitHub.
+2. Di Vercel, pilih **Add New → Project** lalu import repository ini.
+3. Biarkan Root Directory di `.` dan gunakan pengaturan build dari `vercel.json`.
+4. Tekan **Deploy**. Tidak perlu menambahkan environment variable.
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-# pokemon_go
-# pokemon_go
+Untuk deploy lewat CLI, install Vercel CLI lalu jalankan `vercel` untuk preview
+atau `vercel --prod` untuk production. Perintah tersebut akan memakai build
+script yang sama.

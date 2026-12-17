@@ -2,31 +2,46 @@ import 'package:flutter/material.dart';
 
 class TypeChip extends StatelessWidget {
   final String type;
-  const TypeChip({super.key, required this.type});
+  final bool onDark;
 
-  Color _typeColor(){
-    if(type.contains('Water')) return Colors.blue;
-    if(type.contains('Poison')) return Colors.purple;
-    if(type.contains('Grass')) return Colors.green;
-    if(type.contains('Electric')) return Colors.amber;
-    if(type.contains('Dragon')) return Colors.indigo;
-    if(type.contains('Fire')) return Colors.red;
-    if(type.contains('Ice')) return Colors.teal;
-    if(type.contains('Normal')) return Colors.grey;
-    if(type.contains('Fighting')) return Colors.orange;
-    return Colors.amber;
+  const TypeChip({super.key, required this.type, this.onDark = false});
+
+  Color get _color {
+    switch (type) {
+      case 'Common':
+        return const Color(0xFF65836B);
+      case 'Rare':
+        return const Color(0xFF597D9B);
+      case 'Epic':
+        return const Color(0xFF8061A4);
+      case 'Legendary':
+        return const Color(0xFFAC7933);
+      default:
+        return const Color(0xFF76513D);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final color = _color;
     return Container(
-      padding: EdgeInsets.all(8),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-          color: _typeColor().withOpacity(0.15),
-          borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: _typeColor(), width: 1)
+        color: onDark
+            ? Colors.white.withValues(alpha: 0.18)
+            : color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(99),
       ),
-      child: Text(type, style: TextStyle(fontFamily: 'Montserrat'),),
+      child: Text(
+        type,
+        style: TextStyle(
+          color: onDark ? Colors.white : color,
+          fontSize: 10,
+          height: 1,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 0.2,
+        ),
+      ),
     );
   }
 }
